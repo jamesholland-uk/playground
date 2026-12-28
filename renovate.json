@@ -2,5 +2,21 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>jamesholland-uk/renovate-config"
+  ],
+  "internalChecksAsSuccess": true,
+  "minimumReleaseAge": "7 days",
+  "schedule": ["* * * * 1"],
+  "updateNotScheduled": false,
+  "packageRules": [
+    {
+      "description": "Everything but majors: automerge after the hold, if the checks pass",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "Majors: no PR until ticked on the Dependency Dashboard",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
   ]
 }
